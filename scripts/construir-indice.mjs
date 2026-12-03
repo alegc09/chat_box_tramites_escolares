@@ -1,10 +1,11 @@
 // Lee las fichas de base/, valida sus campos y genera worker/indice.js con las estadísticas BM25.
 // Uso: node scripts/construir-indice.mjs
+import { fileURLToPath } from 'node:url';
 import fs from 'node:fs';
 import path from 'node:path';
 import { tokenizar } from '../worker/bm25.js';
 
-const RAIZ = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
+const RAIZ = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const BASE = path.join(RAIZ, 'base');
 const SALIDA = path.join(RAIZ, 'worker', 'indice.js');
 const OBLIGATORIOS = ['id', 'tema', 'titulo', 'fuente', 'url', 'consultado', 'area'];
