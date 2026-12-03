@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Asistente de trámites UPIICSA</title>
+  <meta name="description" content="Prototipo académico de asistente virtual para orientar sobre trámites escolares de la UPIICSA.">
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+  <div class="app">
+    <header class="barra">
+      <h1>Asistente de trámites UPIICSA</h1>
+      <span class="leyenda">Prototipo académico · no oficial</span>
+      <button type="button" id="nueva" class="nueva" title="Iniciar una conversación nueva">Nueva conversación</button>
+    </header>
+
+    <p class="aviso" role="note">No escribas datos personales (boleta, CURP, calificaciones). El asistente orienta, pero no sustituye los avisos oficiales.</p>
+
+    <main id="conversacion" class="conversacion" aria-live="polite" aria-label="Conversación con el asistente"></main>
+
+    <nav class="temas" aria-label="Temas sugeridos">
+      <button type="button" data-pregunta="¿Qué opciones de titulación hay en la UPIICSA?">Opciones de titulación</button>
+      <button type="button" data-pregunta="¿Qué documentos necesito para titularme?">Requisitos de titulación</button>
+      <button type="button" data-pregunta="¿Qué necesito para titularme por escolaridad?">Titulación por promedio</button>
+      <button type="button" data-pregunta="¿Cuántas horas pide la titulación por práctica profesional?">Práctica profesional</button>
+      <button type="button" data-pregunta="¿Cómo saco una constancia de estudios?">Constancias</button>
+      <button type="button" data-pregunta="¿Cómo pido la boleta certificada?">Boleta certificada</button>
+    </nav>
+
+    <form id="formulario" class="entrada" autocomplete="off">
+      <label for="pregunta" class="solo-lector">Escribe tu pregunta</label>
+      <input id="pregunta" name="pregunta" type="text" maxlength="500" placeholder="Escribe tu pregunta…" required>
+      <button type="submit" id="enviar">Enviar</button>
+    </form>
+    <p class="contador" id="contador" aria-hidden="true">0/500</p>
+
+    <footer class="pie">
+      Fuentes: reglamentos del IPN y guías y avisos de la UPIICSA ·
+      <button type="button" class="enlace" id="abrir-aviso">Aviso de privacidad</button> ·
+      <button type="button" class="enlace" id="abrir-acerca">Acerca del proyecto</button>
+    </footer>
+  </div>
+
+  <dialog id="aviso-privacidad" aria-labelledby="titulo-aviso">
+    <h2 id="titulo-aviso">Aviso de privacidad y uso responsable</h2>
+    <p>Este asistente es un <strong>prototipo académico</strong> del proyecto de titulación y no es un servicio oficial del IPN.</p>
+    <ul>
+      <li>Orienta con base en reglamentos del IPN y en guías y avisos públicos de la UPIICSA; no sustituye los avisos oficiales.</li>
+      <li>Tu pregunta se envía a un servicio externo de modelo de lenguaje (API de Gemini de Google).</li>
+      <li>No escribas datos personales. El servicio está dirigido a estudiantes mayores de edad.</li>
+      <li>No se guardan tus preguntas; solo se registra, de forma anónima, el tema de cada consulta.</li>
+    </ul>
+    <form method="dialog"><button>Entendido</button></form>
+  </dialog>
+
+  <dialog id="acerca" aria-labelledby="titulo-acerca">
+    <h2 id="titulo-acerca">Acerca del proyecto</h2>
+    <p>Prototipo del proyecto de titulación <em>Asistente virtual con inteligencia artificial para la orientación sobre trámites escolares en la UPIICSA</em>, Ingeniería en Informática, IPN.</p>
+    <p>Funciona con generación aumentada por recuperación: busca la información en fichas elaboradas a partir de documentos oficiales y un modelo de lenguaje redacta la respuesta con su fuente.</p>
+    <form method="dialog"><button>Cerrar</button></form>
+  </dialog>
+
+  <script src="config.js"></script>
+  <script src="chat.js"></script>
+</body>
+</html>

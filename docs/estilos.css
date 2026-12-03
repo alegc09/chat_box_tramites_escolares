@@ -1,0 +1,60 @@
+* { box-sizing: border-box; }
+:root {
+  --fondo: #f7f7f7; --borde: #bbb; --texto: #111; --oscuro: #222; --usuario: #444; --suave: #555;
+}
+html, body { height: 100%; margin: 0; }
+body { font-family: Arial, 'Liberation Sans', sans-serif; color: var(--texto); background: #e9e9e6; }
+
+.app { max-width: 900px; height: 100%; margin: 0 auto; display: flex; flex-direction: column; background: #fff; border-left: 1px solid var(--borde); border-right: 1px solid var(--borde); }
+
+.barra { background: var(--oscuro); color: #fff; padding: 12px 18px; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.barra h1 { font-size: 17px; margin: 0; flex: 1; }
+.leyenda { font-size: 12px; color: #ddd; }
+.nueva { background: transparent; color: #fff; border: 1px solid #888; border-radius: 14px; padding: 4px 10px; font-size: 12px; cursor: pointer; }
+.nueva:hover, .nueva:focus-visible { background: #444; }
+
+.aviso { margin: 0; background: #e6e6e6; border-bottom: 1px solid var(--borde); font-size: 12px; padding: 8px 18px; color: #222; }
+
+.conversacion { flex: 1; overflow-y: auto; background: var(--fondo); padding: 16px 18px 6px; display: flex; flex-direction: column; gap: 12px; }
+
+.mensaje { max-width: 80%; padding: 10px 14px; font-size: 14px; line-height: 1.5; overflow-wrap: anywhere; }
+.mensaje p { margin: 0 0 6px; } .mensaje p:last-child { margin-bottom: 0; }
+.mensaje ul { margin: 4px 0 6px 18px; padding: 0; } .mensaje li { margin: 2px 0; }
+.usuario { align-self: flex-end; background: var(--usuario); color: #fff; border-radius: 14px 14px 2px 14px; max-width: 70%; }
+.asistente { align-self: flex-start; background: #fff; border: 1px solid var(--borde); border-radius: 14px 14px 14px 2px; }
+.aviso-chat { align-self: flex-start; background: #ececec; border: 1px solid #777; border-left: 5px solid #333; border-radius: 4px; }
+.fuente { margin-top: 8px; padding-top: 6px; border-top: 1px dashed #aaa; font-size: 12px; color: #333; }
+.fuente a { color: #000; }
+.escribiendo { align-self: flex-start; color: var(--suave); font-size: 13px; background: #fff; border: 1px solid var(--borde); border-radius: 14px; padding: 8px 14px; }
+
+.temas { background: var(--fondo); padding: 4px 18px 12px; display: flex; flex-wrap: wrap; gap: 6px; }
+.temas button { border: 1px solid #333; color: #222; background: #fff; border-radius: 14px; padding: 5px 11px; font-size: 12px; cursor: pointer; }
+.temas button:hover, .temas button:focus-visible { background: #eee; }
+
+.entrada { display: flex; gap: 8px; padding: 12px 18px 4px; border-top: 1px solid var(--borde); }
+.entrada input { flex: 1; border: 1px solid #888; border-radius: 20px; padding: 10px 14px; font-size: 14px; }
+.entrada input:focus-visible { outline: 2px solid #333; outline-offset: 1px; }
+.entrada button { background: var(--oscuro); color: #fff; border: 0; border-radius: 20px; padding: 0 20px; font-size: 14px; cursor: pointer; }
+.entrada button:disabled { background: #888; cursor: wait; }
+.contador { margin: 0; text-align: right; font-size: 11px; color: #666; padding: 0 24px 4px; }
+
+.pie { font-size: 11.5px; color: var(--suave); text-align: center; padding: 4px 12px 10px; }
+.enlace { background: none; border: 0; padding: 0; color: #222; text-decoration: underline; font-size: inherit; cursor: pointer; }
+
+dialog { max-width: 560px; border: 1px solid #333; padding: 18px 22px; font-size: 14px; line-height: 1.5; }
+dialog::backdrop { background: rgba(0, 0, 0, .45); }
+dialog h2 { margin: 0 0 8px; font-size: 17px; }
+dialog form { text-align: right; }
+dialog button { background: var(--oscuro); color: #fff; border: 0; border-radius: 16px; padding: 7px 16px; cursor: pointer; }
+
+.solo-lector { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+@media (max-width: 600px) {
+  .app { border: 0; }
+  .barra { padding: 10px 12px; } .barra h1 { font-size: 15px; } .leyenda { display: none; }
+  .aviso { font-size: 11px; padding: 7px 12px; }
+  .conversacion { padding: 12px 10px 4px; }
+  .mensaje, .usuario { max-width: 90%; font-size: 13.5px; }
+  .temas { padding: 4px 10px 10px; }
+  .entrada { padding: 10px 10px 4px; }
+}

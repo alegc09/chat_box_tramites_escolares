@@ -1,0 +1,19 @@
+# Configuración de la función en Cloudflare Workers.
+# La clave de Gemini NO va aquí: se registra como secreto con
+#   npx wrangler secret put GEMINI_API_KEY
+name = "asistente-upiicsa"
+main = "worker/index.js"
+compatibility_date = "2026-12-01"
+
+[vars]
+# Dominios autorizados a llamar a la función, separados por comas.
+ORIGEN_PERMITIDO = "https://alegc09.github.io,http://localhost:8000,http://127.0.0.1:8000"
+# Modelo de Gemini. Revisa los modelos y límites vigentes en https://aistudio.google.com/rate-limit
+GEMINI_MODEL = "gemini-3.5-flash-lite"
+
+# Registro anónimo de temas (opcional). Para activarlo:
+#   1. npx wrangler kv namespace create TEMAS
+#   2. Copia el id que muestra el comando y quita el "#" de las tres líneas siguientes.
+# [[kv_namespaces]]
+# binding = "TEMAS"
+# id = "PEGA_AQUI_EL_ID"

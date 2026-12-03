@@ -1,0 +1,16 @@
+{
+  "name": "chat-box-tramites-escolares",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Prototipo de asistente virtual con IA para la orientación sobre trámites escolares en la UPIICSA",
+  "type": "module",
+  "scripts": {
+    "indice": "node scripts/construir-indice.mjs",
+    "probar": "node scripts/construir-indice.mjs && node scripts/probar-busqueda.mjs",
+    "dev": "node scripts/construir-indice.mjs && wrangler dev",
+    "deploy": "node scripts/construir-indice.mjs && wrangler deploy"
+  },
+  "devDependencies": {
+    "wrangler": "^4.0.0"
+  }
+}
