@@ -14,6 +14,6 @@ GEMINI_MODEL = "gemini-3.5-flash-lite"
 # Registro anónimo de temas (opcional). Para activarlo:
 #   1. npx wrangler kv namespace create TEMAS
 #   2. Copia el id que muestra el comando y quita el "#" de las tres líneas siguientes.
-# [[kv_namespaces]]
-# binding = "TEMAS"
-# id = "PEGA_AQUI_EL_ID"
+[[kv_namespaces]]
+binding = "TEMAS"
+id = "ddf64d922b754819a471431d9db033ce"
