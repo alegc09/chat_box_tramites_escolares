@@ -1,6 +1,6 @@
+import { fileURLToPath } from 'node:url';
 // Lee las fichas de base/, valida sus campos y genera worker/indice.js con las estadísticas BM25.
 // Uso: node scripts/construir-indice.mjs
-import { fileURLToPath } from 'node:url';
 import fs from 'node:fs';
 import path from 'node:path';
 import { tokenizar } from '../worker/bm25.js';

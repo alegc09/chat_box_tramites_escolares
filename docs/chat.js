@@ -6,8 +6,9 @@
   const entrada = document.getElementById('pregunta');
   const enviarBtn = document.getElementById('enviar');
   const contador = document.getElementById('contador');
-  const BIENVENIDA = 'Hola. Puedo orientarte sobre **titulación** y algunos trámites de **gestión escolar** ' +
-    '(constancias y boleta certificada), con base en reglamentos del IPN y guías y avisos de la UPIICSA. ¿Qué trámite te interesa?';
+  const BIENVENIDA = 'Hola. Puedo orientarte sobre **titulación**, **servicio social**, **prácticas profesionales**, trámites de ' +
+    '**gestión escolar**, horarios de atención e información para **nuevo ingreso**, con base en reglamentos del IPN ' +
+    'y guías y avisos de la UPIICSA. ¿Qué trámite te interesa?';
   const LIMITE_SESION = 40;
 
   // Convierte un texto con formato mínimo (**negritas** y listas con "- ") en nodos del DOM, sin usar innerHTML.

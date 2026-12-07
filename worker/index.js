@@ -10,10 +10,12 @@ const PAGINA_UPIICSA = 'https://www.upiicsa.ipn.mx';
 // Áreas a las que se canaliza cuando no hay fichas relevantes (CU-03).
 const AREAS = [
   { area: 'Titulación', claves: ['titul', 'pasante', 'tesis', 'examen profesional'] },
-  { area: 'Servicio Social', claves: ['servicio social'] },
-  { area: 'Prácticas Profesionales', claves: ['practica', 'prácticas', 'practicas'] },
+  { area: 'Servicio Social', claves: ['servicio social', 'siss'] },
+  { area: 'Prácticas Profesionales', claves: ['practica', 'prácticas', 'practicas', 'siboltra'] },
+  { area: 'Becas (Extensión y Apoyos Educativos)', claves: ['beca'] },
+  { area: 'Bolsa de Trabajo (Extensión y Apoyos Educativos)', claves: ['bolsa de trabajo', 'vacante', 'empleo'] },
   { area: 'Idiomas', claves: ['ingles', 'inglés', 'idioma', 'frances', 'francés'] },
-  { area: 'Gestión Escolar', claves: ['reinscrip', 'inscrip', 'baja', 'boleta', 'constancia', 'saes', 'calificacion', 'calificación', 'adeudo'] }
+  { area: 'Gestión Escolar', claves: ['reinscrip', 'inscrip', 'nuevo ingreso', 'ets', 'dictamen', 'baja', 'boleta', 'constancia', 'saes', 'calificacion', 'calificación', 'adeudo'] }
 ];
 
 // Límite sencillo de consultas por dirección IP (RNF-06). Es una medida mínima:

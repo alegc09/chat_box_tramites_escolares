@@ -6,7 +6,7 @@ fuente: Guía de titulación por práctica profesional, UPIICSA; Reglamento de T
 url: https://www.upiicsa.ipn.mx/egresados/titulacion.html
 consultado: 2026-12-02
 area: Titulación
-sinonimos: práctica profesional, prácticas profesionales, titulación por prácticas, 720 horas, empresa, trabajo
+sinonimos: titulación por práctica profesional, titularme por prácticas, titulación por prácticas, 720 horas, titularme con mi trabajo, experiencia en empresa
 ---
 La titulación por práctica profesional consiste en realizar actividades profesionales en un área relacionada con tu carrera, distintas del servicio social. Requisitos específicos:
 

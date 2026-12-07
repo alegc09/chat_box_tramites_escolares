@@ -17,12 +17,15 @@ El asistente usa **generación aumentada por recuperación (RAG)**: busca la res
 
 ```
 base/                    Fichas de la base de conocimiento (una por trámite)
-  titulacion/            TI-01 a TI-09
-  gestion-escolar/       GE-02 constancia, GE-04 boleta certificada
-  directorio/            DI-01 áreas de atención
+  titulacion/              TI-01 a TI-09
+  servicio-social/         SS-01 requisitos, SS-02 registro, SS-03 reportes, término y calendario
+  practicas-profesionales/ PP-01 requisitos y horas, PP-02 registro y término
+  gestion-escolar/         GE-02 constancia, GE-04 boleta certificada, GE-05 ventanillas
+  nuevo-ingreso/           NI-01 inscripción e inducción, NI-02 servicios para estudiantes
+  directorio/              DI-01 áreas de atención, DI-02 horarios y contacto de Extensión y Apoyos
 scripts/
   construir-indice.mjs   Lee las fichas, valida campos y genera worker/indice.js
-  probar-busqueda.mjs    20 preguntas de ejemplo para calibrar la búsqueda
+  probar-busqueda.mjs    40 preguntas de ejemplo para calibrar la búsqueda
   probar-worker.mjs      Pruebas de la función con Gemini simulado
 worker/
   index.js               Función principal (validación, búsqueda, respuesta, registro)
@@ -46,7 +49,7 @@ wrangler.toml            Configuración de Cloudflare Workers
 
 ```bash
 npm install
-npm run probar                # construye el índice y prueba 20 preguntas
+npm run probar                # construye el índice y prueba 40 preguntas
 node scripts/probar-worker.mjs  # prueba los flujos de la función
 ```
 
