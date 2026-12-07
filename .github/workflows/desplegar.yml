@@ -1,0 +1,46 @@
+# Despliega la función en Cloudflare Workers cada vez que cambian las fichas o el código.
+name: Desplegar asistente
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'base/**'
+      - 'worker/**'
+      - 'scripts/**'
+      - 'wrangler.toml'
+      - 'package.json'
+      - 'package-lock.json'
+  workflow_dispatch:
+
+concurrency:
+  group: desplegar
+  cancel-in-progress: false
+
+jobs:
+  desplegar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Obtener el código
+        uses: actions/checkout@v4
+
+      - name: Preparar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Instalar dependencias
+        run: npm ci
+
+      - name: Construir el índice y probar la búsqueda
+        run: npm run probar
+
+      - name: Probar la función
+        run: node scripts/probar-worker.mjs
+
+      - name: Desplegar en Cloudflare Workers
+        run: npx wrangler deploy
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
