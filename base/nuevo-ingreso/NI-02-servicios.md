@@ -6,7 +6,7 @@ fuente: Inducción UPIICSA, estudiantes de nuevo ingreso 2027/1
 url: https://sseis.upiicsa.ipn.mx/induccion/
 consultado: 2026-12-06
 area: Extensión y Apoyos Educativos
-sinonimos: servicios, qué servicios hay, CELEX, idiomas, cursos de idiomas, inglés, tutorías, biblioteca, servicio médico, orientación juvenil, UPIS, actividades deportivas, actividades culturales, carreras de la UPIICSA
+sinonimos: servicios, qué servicios hay, CELEX, tutorías, biblioteca, servicio médico, orientación juvenil, UPIS, actividades deportivas, actividades culturales, carreras de la UPIICSA
 ---
 La UPIICSA ofrece estas carreras: Ingeniería Industrial, Ingeniería en Informática, Ingeniería en Transporte, Ingeniería Ferroviaria, Administración Industrial y Ciencias de la Informática.
 
